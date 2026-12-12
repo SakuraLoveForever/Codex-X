@@ -1140,7 +1140,8 @@ function App() {
     return lang === "zh" ? "未检查" : "Idle";
   }, [lang, releaseInfo.hasUpdate, releaseInfo.status, updater.state.phase]);
 
-  React.useEffect(() => {
+  React.useLayoutEffect(() => {
+    document.documentElement.lang = lang === "en" ? "en" : "zh-CN";
     localStorage.setItem(LANG_KEY, lang);
   }, [lang]);
 
